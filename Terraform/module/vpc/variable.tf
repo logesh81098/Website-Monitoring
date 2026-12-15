@@ -13,3 +13,9 @@ variable "az" {
 variable "private-subnet-cidr" {
   default = "10.0.4.0/24"
 }
+
+variable "private-infra-toggle" {
+  type = bool
+  description = "To control private facing infrastructure deployment"
+  default = false
+}
