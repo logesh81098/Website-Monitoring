@@ -14,6 +14,27 @@ resource "aws_security_group" "website-monitoring-server-sg" {
     cidr_blocks = [var.my-ip]
     description = "SSH access from my IP Address"
   }
+  ingress {
+    from_port = var.prometheus-port
+    to_port = var.prometheus-port
+    protocol = "tcp"
+    cidr_blocks = [var.my-ip]
+    description = "To prometheus service from my IP Address"
+  }
+  ingress {
+    from_port = var.blackbox-exporter-port
+    to_port = var.blackbox-exporter-port
+    protocol = "tcp"
+    cidr_blocks = [var.my-ip]
+    description = "To access blackbox service from my IP Address"
+  }
+  ingress {
+    from_port = var.grafana-port
+    to_port = var.grafana-port
+    protocol = "tcp"
+    cidr_blocks = [var.my-ip]
+    description = "To access grafana service from my IP Address"
+  }
   egress {
     from_port = 0
     to_port = 0
