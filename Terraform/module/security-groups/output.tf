@@ -1,8 +1,3 @@
-###############################################################################################################################
-#                                            Security Group Module
-###############################################################################################################################
-
-#Security Group
-resource "aws_security_group" "website-monitoring-sg" {
-  name = "Website Monitoring SG"
+output "security-group-id" {
+  value = aws_security_group.website-monitoring-server-sg.id
 }

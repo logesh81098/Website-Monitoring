@@ -1,0 +1,3 @@
+output "iam-instance-profile" {
+  value = aws_iam_instance_profile.website-monitoring-server.name
+}
