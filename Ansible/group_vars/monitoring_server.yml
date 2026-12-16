@@ -1,0 +1,20 @@
+#group_vars file is used for sharing variable among all the roles for group
+
+
+#Comman package for all the roles 
+comman_packages:
+  - wget
+  - gzip
+  - tar
+
+
+#Application port
+prometheus_port: 9090
+
+
+#Monitoring Server
+monitoring_server_ip: "127.0.0.1"
+
+#[Note: Monitoring server ip is 127.0.0.1 as promethues, grafana and blackbox are all installed on same server]
+
+#[Note: group_vars file name must be same as group name mentioned in the inventory file.  Using group name ansible will automatically choose the group_vars file]
