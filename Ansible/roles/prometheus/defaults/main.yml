@@ -1,0 +1,36 @@
+#Contains all the variable for prometheus role
+
+#Step 1 User and Group creation
+prometheus_user: "prometheus"
+prometheus_group: "prometheus"
+prometheus_service_name: "prometheus"
+
+
+#Step 2: prometheus installation details
+prometheus_version: "3.15.0"
+prometheus_architecture: "linux-amd64"
+prometheus_download_url: "https://github.com/{{prometheus_service_name}}/{{prometheus_service_name}}/releases/download/v{{prometheus_version}}/{{prometheus_service_name}}-{{prometheus_version}}.{{prometheus_architecture}}.tar.gz"
+prometheus_archive: "{{prometheus_service_name}}-{{prometheus_version}}.{{prometheus_architecture}}.tar.gz"
+prometheus_extract_folder: "{{prometheus_service_name}}-{{prometheus_version}}.{{prometheus_architecture}}"
+
+
+#Step 3: prometheus file structure
+prometheus_configuration_directory: "/etc/prometheus"
+prometheus_data_directory: "/var/lib/prometheus"
+
+
+#Step 4: prometheus service file
+prometheus_config_file: "/etc/prometheus/prometheus.yml"
+
+
+#Step 5: prometheus bin folder
+prometheus_bin_folder: "/usr/local/bin"
+
+
+#Step 6: prometheus port
+prometheus_port: 9090
+
+
+#Step 7: prometheus service setting
+prometheus_scrape_interval: "15s"
+prometheus_evaluation_interval: "15s"

@@ -1,0 +1,3 @@
+#Handler will execute only when it gets notified
+#Example whenever there is a configuration got changed, roles will notify handler and then it will perform task like restarting service
+
