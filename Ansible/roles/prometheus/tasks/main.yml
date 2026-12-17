@@ -1,5 +1,6 @@
 #Contains details about all the configuration 
 
+#Step 1: Installing basic package
 - name: To install basic packages
   ansible.builtin.dfn:
     name: "{{comman_packages}}"
@@ -7,6 +8,7 @@
     update_cache: yes 
 
 
+#Step 2: Create prometheus group
 - name: To create prometheus group
   ansible.builtin.group:
     name: "{{prometheus_group}}"
@@ -14,6 +16,7 @@
     system: yes
 
 
+#Step 3: Create prometheus user
 - name: To create prometheus user
   ansible.builtin.user:
     name: "{{prometheus_user}}"
@@ -24,6 +27,7 @@
     shell: /sbin/nologin prometheus
 
 
+#Step 4: Download prometheus software
 - name: To download prometheus package
   ansible.builtin.url:
     url: "{{prometheus_download_url}}"
@@ -31,6 +35,7 @@
     mode: '0644'
 
 
+#Step 5: To extract prometheus package
 - name: To Extract prometheus package
   ansible.builtin.unarchive:
     src: "{{prometheus_archive}}"       
@@ -39,29 +44,94 @@
     create: "{{prometheus_extract_directory}}/prometheus"    
 
 
+#Step 6: To create prometheus configuration directory
 - name: To create prometheus configuration directory
   ansible.builtin.file:
     path: "{{prometheus_configuration_directory}}"
     state: directory
-    mode: '755'
+    mode: '0755'
     owner: "{{prometheus_user}}"
     group: "{{prometheus_group}}"
 
 
+#step 7: To create prometheus data directory
 - name: To create prometheus data directory
   ansible.builtin.file:
     path: "{{prometheus_data_directory}}"
-    mode: '755'
+    mode: '0755'
     owner: "{{prometheus_user}}"
     group: "{{prometheus_group}}"
     state: directory
 
 
+#Step 8: Copy configuration file from extract directory to configuation directory
 - name: To copy configuration file to config directory
   ansible.builtin.copy:
     src: "{{prometheus_extract_directory}}/prometheus.yml"
     dest: "{{prometheus_configuration_directory}}"
     owner: "{{prometheus_user}}"
     group: "{{prometheus_group}}"
+    mode: '0644'
 
-- name: Exctract the prometheus package
+
+#Step 9: To install prometheus 
+- name: To install prometheus
+  ansible.builtin.copy:
+    src: "{{prometheus_extract_directory}}/prometheus"
+    dest: "{{prometheus_bin_folder}}/prometheus"
+    owner: "{{prometheus_user}}"
+    group: "{{prometheus_group}}"
+    mode: '0755'
+
+
+#Step 10: To install promtool
+- name: To install promtool    
+  ansible.builtin.copy:
+    src: "{{prometheus_extract_directory}}/promtool"
+    dest: "{{prometheus_bin_folder}}/promtool"
+    owner: "{{prometheus_user}}"
+    group: "{{prometheus_group}}"
+    mode: '0755'
+
+
+#Step 11: Configure prometheus
+- name: To deploy prometheus Configure   
+  ansible.builtin.template:
+    src: prometheus-yml.j2
+    dest: "{{prometheus_config_file}}"
+    owner: "{{prometheus_user}}"
+    group: "{{prometheus_group}}"
+    mode: '0644'
+  notify: Remote prometheus
+
+
+#Step 12: Create prometheus systemd service
+- name: To create prometheus systemd service 
+  ansible.builtin.template: 
+    src: prometheus.service.j2
+    dest: /etc/systemd/system/promethus.service
+    owner: root 
+    group: root 
+    mode: '0644'
+  notify: 
+    - Reload systemd
+    - Restart Prometheus  
+
+
+#Step 13: Validate Prometheus configuration
+- name: To validate Prometheus configuration
+  ansible.builtin.command:
+    cmd: "{{prometheus_bin_folder}}/promtool check config {{prometheus_configuration_directory}}"
+  changed_when: false
+
+
+#Step 14: Enable and start Prometheus
+- name: To enable and start Prometheus
+  ansible.builtin.systemd_service:
+    name: "{{ prometheus_service_name }}"
+    enabled: yes
+    state: started
+    daemon_reload: yes    
+
+
+#Link for Ansible Buildin module: https://docs.ansible.com/projects/ansible/latest/collections/index_module.html#ansible-builtin
