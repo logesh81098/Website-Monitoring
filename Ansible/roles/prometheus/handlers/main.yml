@@ -1,10 +1,14 @@
 #Handler will execute only when it gets notified
 #Example whenever there is a configuration got changed, roles will notify handler and then it will perform task like restarting service
 
+
+#To reload the systemd service
 - name: Reload systemd
   ansible.builtin.systemd_service:
     daemon_reload: yes
 
+
+#To restart the prometheus service
 - name: Restart the service 
   ansible.builtin.systemd_service:
     name: prometheus
