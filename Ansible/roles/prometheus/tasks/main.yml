@@ -2,8 +2,8 @@
 
 #Step 1: Installing basic package
 - name: To install basic packages
-  ansible.builtin.dfn:
-    name: "{{comman_packages}}"
+  ansible.builtin.dnf:
+    name: "{{common_packages}}"
     state: present 
     update_cache: yes 
 
@@ -29,7 +29,7 @@
 
 #Step 4: Download prometheus software
 - name: To download prometheus package
-  ansible.builtin.url:
+  ansible.builtin.get_url:
     url: "{{prometheus_download_url}}"
     destination: "{{prometheus_archive}}"
     mode: '0644'

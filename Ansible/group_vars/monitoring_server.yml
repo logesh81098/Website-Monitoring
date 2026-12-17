@@ -2,7 +2,7 @@
 
 
 #Comman package for all the roles 
-comman_packages:
+common_packages:
   - wget
   - gzip
   - tar
