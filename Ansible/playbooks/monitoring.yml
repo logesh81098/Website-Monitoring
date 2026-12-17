@@ -2,8 +2,8 @@
 
 - name: Monitoring playbook
   hosts: monitoring_server
-  become: yes
-  gather_facts: yes
+  become: true
+  gather_facts: true
 
   roles:
     - prometheus 
