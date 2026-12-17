@@ -1,0 +1,9 @@
+#Playbook to deploy Prometheus, Grafana, Blackbox exporter and Alert Manager
+
+- name: Monitoring playbook
+  hosts: monitoring_server
+  become: yes
+  gather_facts: yes
+
+  roles:
+    - prometheus 
