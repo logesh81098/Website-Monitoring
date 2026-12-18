@@ -9,7 +9,7 @@
 
 
 #To restart the prometheus service
-- name: Restart the service 
+- name: Restart Prometheus
   ansible.builtin.systemd_service:
     name: prometheus
     state: restarted 
