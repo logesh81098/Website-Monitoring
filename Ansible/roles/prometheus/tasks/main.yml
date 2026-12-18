@@ -49,7 +49,7 @@
     src: "{{prometheus_archive}}"       
     dest: /tmp 
     remote_src: yes
-    create: "{{prometheus_extract_directory}}/prometheus"    
+    creates: "{{prometheus_extract_directory}}/prometheus"    
 
 
 #Step 6: To create prometheus configuration directory
@@ -75,7 +75,7 @@
 #Step 8: Copy configuration file from extract directory to configuation directory
 - name: To copy configuration file to config directory
   ansible.builtin.copy:
-    src: "{{prometheus_extract_directory}}/prometheus.yml"
+    remote_src: "{{prometheus_extract_directory}}/prometheus.yml"
     dest: "{{prometheus_configuration_directory}}"
     owner: "{{prometheus_user}}"
     group: "{{prometheus_group}}"
@@ -85,7 +85,7 @@
 #Step 9: To install prometheus 
 - name: To install prometheus
   ansible.builtin.copy:
-    src: "{{prometheus_extract_directory}}/prometheus"
+    remote_src: "{{prometheus_extract_directory}}/prometheus"
     dest: "{{prometheus_bin_folder}}/prometheus"
     owner: "{{prometheus_user}}"
     group: "{{prometheus_group}}"
@@ -95,7 +95,7 @@
 #Step 10: To install promtool
 - name: To install promtool    
   ansible.builtin.copy:
-    src: "{{prometheus_extract_directory}}/promtool"
+    remote_src: "{{prometheus_extract_directory}}/promtool"
     dest: "{{prometheus_bin_folder}}/promtool"
     owner: "{{prometheus_user}}"
     group: "{{prometheus_group}}"
