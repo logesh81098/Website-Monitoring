@@ -1,5 +1,13 @@
 #Contains details about all the configuration 
 
+#Initialing the playbook
+- name: Debug variable inside the role
+  ansible.builtin.debug:
+    msg:
+      - "host: {{ inventory_hostname }}"
+      - "groups: {{ group_names }}"
+      - "defined: {{ common_packages is defined }}"
+
 #Step 1: Installing basic package
 - name: To install basic packages
   ansible.builtin.dnf:
@@ -31,7 +39,7 @@
 - name: To download prometheus package
   ansible.builtin.get_url:
     url: "{{prometheus_download_url}}"
-    destination: "{{prometheus_archive}}"
+    dest: "{{prometheus_archive}}"
     mode: '0644'
 
 
