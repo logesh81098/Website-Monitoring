@@ -32,14 +32,14 @@
     state: present 
     create_home: no
     system: yes
-    shell: /sbin/nologin prometheus
+    shell: /sbin/nologin
 
 
 #Step 4: Download prometheus software
 - name: To download prometheus package
   ansible.builtin.get_url:
     url: "{{prometheus_download_url}}"
-    dest: "{{prometheus_archive}}"
+    dest: "/tmp/{{prometheus_archive}}"
     mode: '0644'
 
 
