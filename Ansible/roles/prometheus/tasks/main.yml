@@ -115,7 +115,7 @@
     group: "{{prometheus_group}}"
     mode: '0644'
     validate: "{{ prometheus_bin_folder }}/promtool check config %s"   
-  notify: Restart prometheus
+  notify: Restart Prometheus
 
 
 #Step 12: Create prometheus systemd service
