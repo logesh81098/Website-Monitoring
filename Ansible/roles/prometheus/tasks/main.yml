@@ -122,7 +122,7 @@
 - name: To create prometheus systemd service 
   ansible.builtin.template: 
     src: prometheus.service.j2
-    dest: /etc/systemd/system/promethuse.service
+    dest: /etc/systemd/system/prometheus.service
     owner: root 
     group: root 
     mode: '0644'
@@ -134,7 +134,7 @@
 #Step 13: Validate Prometheus configuration
 - name: To validate Prometheus configuration
   ansible.builtin.command:
-    cmd: "{{prometheus_bin_folder}}/promtool check config {{prometheus_configuration_directory}}"
+    cmd: "{{prometheus_bin_folder}}/promtool check config {{prometheus_config_file}}"
   changed_when: false
 
 

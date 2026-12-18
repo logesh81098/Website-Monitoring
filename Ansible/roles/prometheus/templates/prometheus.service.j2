@@ -1,53 +1,20 @@
+[Unit]
+Description=Prometheus Monitoring Server
+Wants=network-online.target
+After=network-online.target
 
-global:
-  scrape_interval: {{ prometheus_scrape_interval }}
-  evaluation_interval: {{ prometheus_evaluation_interval }}
+[Service]
+User={{ prometheus_user }}
+Group={{ prometheus_group }}
+Type=simple
 
-alerting:
-  alertmanagers:
-    - static_configs:
-        - targets: []
+ExecStart={{ prometheus_bin_folder }}/prometheus \
+    --config.file={{ prometheus_config_file }} \
+    --storage.tsdb.path={{ prometheus_data_directory }} \
+    --web.listen-address=127.0.0.1:{{ prometheus_port }}
 
-rule_files: []
+Restart=on-failure
+RestartSec=5
 
-scrape_configs:
-
-  # Prometheus self-monitoring
-
-  - job_name: "prometheus"
-    static_configs:
-      - targets:
-          - "localhost:{{ prometheus_port }}"
-        labels:
-          app: "prometheus"
-
-    scrape_native_histograms: true
-
-
-  # Website monitoring through Blackbox Exporter
-
-  - job_name: "blackbox"
-    metrics_path: /probe
-
-    params:
-      module: [http_2xx]
-
-    static_configs:
-      - targets:
-{% for website in website_targets %}
-          - "{{ website }}"
-{% endfor %}
-
-    relabel_configs:
-
-      - source_labels: [__address__]
-        target_label: __param_target
-
-      - source_labels: [__param_target]
-        target_label: instance
-
-      - source_labels: [__param_target]
-        target_label: target
-
-      - target_label: __address__
-        replacement: "localhost:{{ blackbox_port }}"
+[Install]
+WantedBy=multi-user.target
