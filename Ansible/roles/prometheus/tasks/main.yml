@@ -46,7 +46,7 @@
 #Step 5: To extract prometheus package
 - name: To Extract prometheus package
   ansible.builtin.unarchive:
-    src: "{{prometheus_archive}}"       
+    src: "/tmp/{{prometheus_archive}}"       
     dest: /tmp 
     remote_src: yes
     creates: "{{prometheus_extract_directory}}/prometheus"    
@@ -75,31 +75,35 @@
 #Step 8: Copy configuration file from extract directory to configuation directory
 - name: To copy configuration file to config directory
   ansible.builtin.copy:
-    remote_src: "{{prometheus_extract_directory}}/prometheus.yml"
+    src: "{{prometheus_extract_directory}}/prometheus.yml"
     dest: "{{prometheus_configuration_directory}}"
     owner: "{{prometheus_user}}"
     group: "{{prometheus_group}}"
     mode: '0644'
+    remote_src: yes
 
 
 #Step 9: To install prometheus 
 - name: To install prometheus
   ansible.builtin.copy:
-    remote_src: "{{prometheus_extract_directory}}/prometheus"
+    src: "{{prometheus_extract_directory}}/prometheus"
     dest: "{{prometheus_bin_folder}}/prometheus"
     owner: "{{prometheus_user}}"
     group: "{{prometheus_group}}"
     mode: '0755'
+    remote_src: yes
+  notify: Restart Prometheus    
 
 
 #Step 10: To install promtool
 - name: To install promtool    
   ansible.builtin.copy:
-    remote_src: "{{prometheus_extract_directory}}/promtool"
+    src: "{{prometheus_extract_directory}}/promtool"
     dest: "{{prometheus_bin_folder}}/promtool"
     owner: "{{prometheus_user}}"
     group: "{{prometheus_group}}"
     mode: '0755'
+    remote_src: yes
 
 
 #Step 11: Configure prometheus
@@ -110,6 +114,7 @@
     owner: "{{prometheus_user}}"
     group: "{{prometheus_group}}"
     mode: '0644'
+    validate: "{{ prometheus_bin_folder }}/promtool check config %s"   
   notify: Restart prometheus
 
 
@@ -117,7 +122,7 @@
 - name: To create prometheus systemd service 
   ansible.builtin.template: 
     src: prometheus.service.j2
-    dest: /etc/systemd/system/promethus.service
+    dest: /etc/systemd/system/promethuse.service
     owner: root 
     group: root 
     mode: '0644'
