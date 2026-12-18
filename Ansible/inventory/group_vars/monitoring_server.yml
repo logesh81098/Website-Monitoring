@@ -10,10 +10,15 @@ common_packages:
 
 #Application port
 prometheus_port: 9090
+blackbox_port: 9115
 
 
 #Monitoring Server
 monitoring_server_ip: "127.0.0.1"
+
+#Website target to monitor
+website_targets:
+  - https://google.com
 
 #[Note: Monitoring server ip is 127.0.0.1 as promethues, grafana and blackbox are all installed on same server]
 

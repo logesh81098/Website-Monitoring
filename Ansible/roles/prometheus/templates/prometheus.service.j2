@@ -35,7 +35,7 @@ scrape_configs:
     static_configs:
       - targets:
 {% for website in website_targets %}
-          - "{{ websites }}"
+          - "{{ website }}"
 {% endfor %}
 
     relabel_configs:
