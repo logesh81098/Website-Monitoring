@@ -110,7 +110,7 @@
     owner: "{{prometheus_user}}"
     group: "{{prometheus_group}}"
     mode: '0644'
-  notify: Remote prometheus
+  notify: Restart prometheus
 
 
 #Step 12: Create prometheus systemd service
