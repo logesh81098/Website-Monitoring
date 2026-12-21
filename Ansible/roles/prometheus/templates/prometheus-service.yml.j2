@@ -1,0 +1,19 @@
+[Unit]
+Description=Prometheus Monitoring Server
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User={{prometheus_user}}
+Group={{prometheus_group}}
+Type=simple
+ExecStart={{prometheus_installation_directory}}/prometheus \
+    --config.file={{prometheus_configuration_directory}}/{{prometheus_config_file}} \
+    --storage.tsdb.path={{prometheus_data_directory}}/prometheus \
+    --web.listen-address={{monitoring_server_ip}}:{{prometheus_port}}
+
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
