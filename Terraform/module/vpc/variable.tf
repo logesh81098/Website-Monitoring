@@ -13,3 +13,9 @@ variable "private-subnet" {
 variable "availability-zone" {
   default = "ap-south-1a"
 }
+
+variable "private-infra-toggle-button" {
+  type = bool
+  default = false
+  description = "Toggle button to control private facing infrastructure deployment"
+}
