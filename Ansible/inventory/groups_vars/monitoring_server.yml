@@ -1,0 +1,23 @@
+#[Note: groups_vars file name should be same as group name mentioned in inventory.ini file.  Because ansible automatically uses group_vars based on the group name]
+
+#Common packages to be installed on monitoring server
+common-packages:
+  - wget
+  - tar
+  - gzip
+
+
+#Application Port
+prometheus_port: 9090
+
+
+#Monitoring Server
+monitoring_server_ip: "127.0.0.1"
+
+
+#Monitoring website list
+website_targets:
+  - https://google.com
+
+
+#[Note: Monitoring server ip is 127.0.0.1 as promethues, grafana and blackbox are all installed on same server]
