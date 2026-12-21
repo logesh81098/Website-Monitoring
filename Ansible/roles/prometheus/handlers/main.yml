@@ -1,0 +1,11 @@
+#Restart Systemd 
+- name: Restart systemd
+  ansible.builtin.systemd_service:
+    daemon_reload: yes
+
+
+#Restart prometheus service
+- name: Restart prometheus service 
+  ansible.builtin.systemd_service:
+    name: prometheus
+    status: restarted
