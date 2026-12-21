@@ -1,0 +1,7 @@
+- name: Website Monitoring Playbook
+  hosts: monitoring_servers
+  become: true
+  gather_facts: true
+
+  roles:
+    - prometheus
