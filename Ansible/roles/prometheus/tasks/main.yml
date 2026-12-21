@@ -10,7 +10,7 @@
 #Step 2: Installing Common package
 - name: Installing common packages
   ansible.builtin.dnf:
-    name: "{{common-packages}}"
+    name: "{{common_packages}}"
     state: present 
     update_cache: yes
 
@@ -31,12 +31,12 @@
     state: present 
     system: yes
     shell: "/sbin/nologin"
-    create-home: no
+    create_home: no
 
 
 #Step 5: Download prometheus package
 - name: Download prometheus package
-  ansible.builtin.url:
+  ansible.builtin.get_url:
     src: "{{prometheus_download_url}}"
     dest: "{{prometheus_package}}"
     mode: '0644'

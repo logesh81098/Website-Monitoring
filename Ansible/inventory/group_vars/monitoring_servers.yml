@@ -1,7 +1,7 @@
 #[Note: groups_vars file name should be same as group name mentioned in inventory.ini file.  Because ansible automatically uses group_vars based on the group name]
 
 #Common packages to be installed on monitoring server
-common-packages:
+common_packages:
   - wget
   - tar
   - gzip
