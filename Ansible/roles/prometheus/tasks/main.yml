@@ -1,0 +1,94 @@
+#Step 1: Check hostname, group name and group_vars
+- name: Check inventory file and group_vars file
+  ansible.builtin.debug:
+    msg:
+      - "host: {{ inventory_hostname }}"
+      - "groups: {{ group_names }}"
+      - "defined: {{ common_packages is defined }}"
+
+
+#Step 2: Installing Common package
+- name: Installing common packages
+  ansible.builtin.dnf:
+    name: "{{common-packages}}"
+    state: present 
+    update_cache: yes
+
+
+#Step 3: Create prometheus group
+- name: To create prometheus group
+  ansible.builtin.group:
+    name: "{{prometheus_group}}"
+    state: present 
+    system: yes
+
+
+#Step 4: Create prometheus User
+- name: To create prometheus user
+  ansible.builtin.user:
+    name: "{{prometheus_user}}"
+    group: "{{prometheus_group}}"
+    state: present 
+    system: yes
+    shell: "/sbin/nologin"
+    create-home: no
+
+
+#Step 5: Download prometheus package
+- name: Download prometheus package
+  ansible.builtin.url:
+    src: "{{prometheus_download_url}}"
+    dest: "{{prometheus_package}}"
+    mode: '0644'
+
+
+#Step 6: Extract downloaded prometheus package
+- name: To extract the downloaded prometheus package
+  ansible.builtin.unarchive:
+    src: "{{prometheus_package}}"
+    dest: "/tmp"
+    remote_src: yes
+    creates: "{{prometheus_extract_directory}}/prometheus"
+
+
+#Step 7: Create prometheus configuration directory
+- name: To create prometheus configuration directory
+  ansible.builtin.file: 
+    path: "{{prometheus_configuration_directory}}"
+    state: directory
+    mode: '0755'
+    group: "{{prometheus_group}}"
+    owner: "{{prometheus_user}}"
+
+
+#Step 8: Create prometheus data configuration
+- name: To create prometheus data configuraion directory
+  ansible.builtin.file:
+    path: "{{prometheus_data_directory}}"
+    state: directory
+    mode: '0755'
+    group: "{{prometheus_group}}"
+    owner: "{{prometheus_user}}"
+
+
+#Step 9: Copy prometheus configuration file from Extract folder to configuration folder
+- name: To copy configuration file
+  ansible.builtin.copy:
+    src: "{{prometheus_extract_directory}}/{{prometheus_config_file}}"
+    dest: "{{prometheus_configuration_directory}}"
+    mode: '0644'
+    group: "{{prometheus_group}}"
+    owner: "{{prometheus_user}}"
+    remote_src: yes
+
+#[Note: remote_src: as the configuration file is copied from the remote EC2 instance not from local PC]
+
+#Step 10: Install prometheus
+- name: To install prometheus
+  ansible.builtin.copy: 
+    src: "{{prometheus_extract_directory}}/prometheus"
+    dest: "{{prometheus_installation_directory}}/prometheus"
+    mode: '0755'
+    group: "{{prometheus_group}}"
+    owner: "{{prometheus_user}}"
+    remote_src: yes
