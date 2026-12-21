@@ -10,3 +10,7 @@ module "security-groups" {
 module "ec2-keypair" {
   source = "./module/ec2-keypair"
 }
+
+module "iam" {
+  source = "./module/iam"
+}
