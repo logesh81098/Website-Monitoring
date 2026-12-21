@@ -37,7 +37,7 @@
 #Step 5: Download prometheus package
 - name: Download prometheus package
   ansible.builtin.get_url:
-    src: "{{prometheus_download_url}}"
+    url: "{{prometheus_download_url}}"
     dest: "{{prometheus_package}}"
     mode: '0644'
 
@@ -92,7 +92,7 @@
     group: "{{prometheus_group}}"
     owner: "{{prometheus_user}}"
     remote_src: yes
-    notify: Restart prometheus service
+  notify: Restart prometheus service
 
 
 #Step 11: Install promtool 
