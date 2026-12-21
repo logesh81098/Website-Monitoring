@@ -9,6 +9,7 @@ common-packages:
 
 #Application Port
 prometheus_port: 9090
+blackbox_port: 9115
 
 
 #Monitoring Server
