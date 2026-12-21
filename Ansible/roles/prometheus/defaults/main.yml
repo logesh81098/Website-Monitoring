@@ -1,0 +1,32 @@
+#Variables of Prometheus Role
+
+#prometheus service and user 
+prometheus_service_name: "prometheus"
+prometheus_user: "prometheus"
+prometheus_group: "prometheus"
+
+
+#Installation details
+prometheus_version: "3.15.0"
+prometheus_architecture: linux-amd64
+prometheus_download_url: "https://github.com/prometheus/prometheus/releases/download/v{{prometheus_version}}/prometheus-{{prometheus_version}}.{{prometheus_architecture}}.tar.gz"
+prometheus_package: "/tmp/prometheus-{{prometheus_version}}.{{prometheus_architecture}}.tar.gz"
+prometheus_extract_directory: "/tmp/prometheus-{{prometheus_version}}.{{prometheus_architecture}}"
+
+
+#Directory Details
+prometheus_configuration_directory: "/etc/prometheus"
+prometheus_data_directory: "/var/lib/prometheus"
+prometheus_installation_directory: "/usr/local/bin"
+
+
+#Configuration file
+prometheus_config_file: "prometheus.yml"
+
+#prometheus service setting
+prometheus_scrape_interval: "15s"
+prometheus_evaluation_interval: "15s"
+
+
+#prometheus port
+prometheus_port: 9090
