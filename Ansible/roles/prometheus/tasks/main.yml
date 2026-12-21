@@ -92,3 +92,15 @@
     group: "{{prometheus_group}}"
     owner: "{{prometheus_user}}"
     remote_src: yes
+    notify: Restart prometheus service
+
+
+#Step 11: Install promtool 
+- name: To install promtool
+  ansible.builtin.copy: 
+    src: "{{prometheus_extract_directory}}/promtool"
+    dest: "{{prometheus_installation_directory}}/promtool"
+    mode: '0755'
+    group: "{{prometheus_group}}"
+    owner: "{{prometheus_user}}"
+    remote_src: yes
