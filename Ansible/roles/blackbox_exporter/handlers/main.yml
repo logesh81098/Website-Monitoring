@@ -1,0 +1,11 @@
+#Restart systemd daemon
+- name: Restart systemd
+  ansible.builtin.systemd_service:
+    daemon_reload: yes
+
+
+#Restart blackbox exporter service
+- name: Restart blackbox exporter service
+  ansible.builtin.systemd_service:
+    name: blackbox
+    state: restarted 
