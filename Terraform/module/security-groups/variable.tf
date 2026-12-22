@@ -17,3 +17,7 @@ variable "prometheus-port" {
 variable "blackbox-exporter-port" {
   default = "9115"
 }
+
+variable "grafana-port" {
+  default = "3000"
+}
