@@ -1,5 +1,10 @@
 #Grafana URL, grafana gpg key and grafana port
 grafana_repo_url: https://rpm.grafana.com
 grafana_gpg_key: https://rpm.grafana.com/gpg.key
-grafana_port: 3000
 
+
+#Grafana configuration repo
+grafana_configuration_directory: "/etc/yum.repos.d"
+
+#Grafana port
+grafana_port: 3000

@@ -1,0 +1,63 @@
+#Step 1: Validate the hostname, groupname and common packages 
+- name: To validate hostname, group name and common packages
+  ansible.builtin.debug:
+    msg:
+      - "host: {{ inventory_hostname }}"
+      - "groups: {{ group_names }}"
+      - "defined: {{ common_packages is defined }}"
+
+
+#Step 2: Install common packages 
+- name: To install common packages
+  ansible.builtin.dnf: 
+    name: "{{common_packages}}"
+    state: present 
+    update_cache: yes
+
+
+#Step 3: Import grafana gpgkey
+- name: To import grafana gpg key
+  ansible.builtin.rpm_key:
+    key: "{{grafana_gpg_key}}"
+    state: present
+
+
+#Step 4: Add grafana repository
+- name: To add grafana repository
+  ansible.builtin.yum_repository: 
+    name: grafana
+    description: grafana
+    baseurl: "{{grafana_repo_url}}"
+    gpgkey: "{{grafana_gpg_key}}"
+    gpgcheck: true
+    repo_gpgcheck: true
+    sslverify: true
+    enabled: true
+
+
+#Step 5: Install Grafana
+- name: To install Grafana
+  ansible.builtin.dnf:
+    name: grafana
+    state: present 
+
+
+#Step 6: Configure grafana service
+- name: To configure grafana
+  ansible.builtin.template:
+    src: grafana.repo.j2
+    dest: "{{grafana_configuration_directory}}/grafana.repo"
+    owner: root
+    group: root
+    mode: '0644'
+  notify: Restart grafana service
+
+
+  #Step 7: Enable and start grafana
+- name: Enable and start grafana
+  ansible.builtin.systemd_service: 
+    name: grafana
+    state: started
+    enabled: true
+    daemon_reload: true
+    
