@@ -21,6 +21,13 @@ resource "aws_security_group" "website-monitoring-sg" {
     cidr_blocks = [var.my-ip]
     description = "Inbound rule to access prometheus from my IP Address"
   }
+  ingress {
+    from_port = var.blackbox-exporter-port
+    to_port = var.blackbox-exporter-port
+    protocol = "tcp"
+    cidr_blocks = [var.my-ip]
+    description = "Inbound rule to access blackbox exporter from my IP Address"
+  }
   egress {
     from_port = 0
     to_port = 0

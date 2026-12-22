@@ -13,3 +13,7 @@ variable "my-ip" {
 variable "prometheus-port" {
   default = "9090"
 }
+
+variable "blackbox-exporter-port" {
+  default = "9115"
+}
