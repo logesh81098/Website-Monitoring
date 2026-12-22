@@ -1,0 +1,51 @@
+#Step 1: Validate the hostname, group name and common package
+- name: Validate the user name, group name and common package
+  ansible.builtin.debug:
+    msg: 
+      - "host: {{ inventory_hostname }}"
+      - "groups: {{ group_names }}"
+      - "defined: {{ common_packages is defined }}"
+
+
+#Step 2: Install common packages
+- name: To install common packages
+  ansible.builtin.dnf:
+    name: "{{common_packages}}"
+    state: present
+    update_cache: yes
+
+
+#Step 3: Create blackbox exporter group
+- name: To create blackbox exporter group
+  ansible.builtin.group:
+    name: "{{blackbox_exporter_group}}"
+    state: present
+    system: yes
+
+
+#Step 4: Create blackbox exporter user
+- name: To create blackbox exporter user
+  ansible.builtin.user:
+    name: "{{blackbox_exporter_user}}"
+    group: "{{blackbox_exporter_group}}"
+    state: present 
+    system: yes
+    create_home: no
+    shell: "/sbin/nologin"
+
+
+#Step 5: Download blackbox exporter software package
+- name: To download blackbox exporter package
+  ansible.builtin.get_url:
+    src: "{{blackbox_exporter_download_url}}"
+    dest: "{{blackbox_exporter_package}}"
+    mode: '0644'
+
+
+#Step 6: Extract the blackbox exporter software package
+- name: To extract the downloaded package
+  ansible.builtin.unarchive:
+    src: "{{blackbox_exporter_package}}"
+    dest: "/tmp"
+    remote_src: yes
+    creates: "{{blackbox_exporter_extract_directory}}/blackbox_exporter"
