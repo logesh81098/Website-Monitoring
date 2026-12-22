@@ -49,3 +49,39 @@
     dest: "/tmp"
     remote_src: yes
     creates: "{{blackbox_exporter_extract_directory}}/blackbox_exporter"
+
+
+#Step 7: Create configuration directory for blackbox exporter
+- name: To create configuration directory 
+  ansible.builtin.file:
+    path: "{{blackbox_exporter_configuration_directory}}"
+    state: directory
+    owner: "{{blackbox_exporter_user}}"
+    group: "{{blackbox_exporter_group}}"
+    mode: '0755'
+
+
+#Step 8: Blackbox exporter configuration file to configuration directory 
+- name: To copy config file 
+  ansible.builtin.copy:
+    src: "{{blackbox_exporter_extract_directory}}/{{blackbox_exporter_config_file}}"
+    dest: "{{blackbox_exporter_configuration_directory}}"
+    mode: '0644'
+    owner: root 
+    group: root 
+    remote_src: yes
+
+
+#Step 9: Installing blackbox exporter
+- name: To install blackbox exporter
+  ansible.builtin.copy:
+    src: "{{blackbox_exporter_extract_directory}}/blackbox_exporter"
+    dest: "{{blackbox_exporter_installation_directory}}"
+    owner: root 
+    group: root 
+    mode: '0755'
+    remote_src: yes
+  notify: Restart blackbox exporter service
+
+
+
