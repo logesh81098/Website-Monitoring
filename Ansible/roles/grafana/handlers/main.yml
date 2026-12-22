@@ -1,0 +1,11 @@
+#To Restart the systemd daemon
+- name: Restart systemd
+  ansible.builtin.systemd_service:
+    daemon_reload: yes
+
+
+#To restart grafana service
+- name: Restart grafana service
+  ansible.builtin.systemd_service:
+    name: grafana
+    state: restarted 
