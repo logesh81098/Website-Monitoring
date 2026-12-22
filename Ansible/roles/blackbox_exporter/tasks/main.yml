@@ -84,4 +84,25 @@
   notify: Restart blackbox exporter service
 
 
+#Step 10: Deploy configuration file 
+- name: To deploy configuration file 
+  ansible.builtin.template: 
+    src: blackbox-yml.j2
+    dest: "{{blackbox_exporter_configuration_directory}}/{{blackbox_exporter_config_file}}"
+    owner: "{{blackbox_exporter_user}}"
+    group: "{{blackbox_exporter_group}}"
+    mode: '0644'
+  notify: Restart blackbox exporter service 
 
+
+#Step 11: Create Blackbox exporter systemd service
+- name: To created blackbox exporter systemd service
+  ansible.builtin.template:
+    src: blackbox-exporter-service.yml.j2
+    dest: /etc/systemd/system/blackbox-exporter.service
+    owner: "{{blackbox_exporter_user}}"
+    group: "{{blackbox_exporter_group}}"
+    mode: '0644'
+  notify: 
+    - Restart systemd
+    - Restart blackbox exporter service

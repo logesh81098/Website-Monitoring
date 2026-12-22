@@ -7,5 +7,5 @@
 #Restart blackbox exporter service
 - name: Restart blackbox exporter service
   ansible.builtin.systemd_service:
-    name: blackbox
+    name: blackbox-exporter
     state: restarted 
