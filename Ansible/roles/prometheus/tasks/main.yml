@@ -67,8 +67,8 @@
     path: "{{prometheus_data_directory}}"
     state: directory
     mode: '0755'
-    group: root
-    owner: root
+    group: "{{prometheus_group}}"
+    owner: "{{prometheus_user}}"
 
 
 #Step 9: Copy prometheus configuration file from Extract folder to configuration folder
@@ -89,8 +89,8 @@
     src: "{{prometheus_extract_directory}}/prometheus"
     dest: "{{prometheus_installation_directory}}/prometheus"
     mode: '0755'
-    group: "{{prometheus_group}}"
-    owner: "{{prometheus_user}}"
+    group: root
+    owner: root
     remote_src: yes
   notify: Restart prometheus service
 
