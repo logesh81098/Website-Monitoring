@@ -37,7 +37,7 @@
 #Step 5: Download blackbox exporter software package
 - name: To download blackbox exporter package
   ansible.builtin.get_url:
-    src: "{{blackbox_exporter_download_url}}"
+    url: "{{blackbox_exporter_download_url}}"
     dest: "{{blackbox_exporter_package}}"
     mode: '0644'
 
