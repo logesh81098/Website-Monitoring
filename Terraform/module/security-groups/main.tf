@@ -4,6 +4,8 @@
 
 #Security groups
 resource "aws_security_group" "website-monitoring-sg" {
+  name = "Website Monitoring Server Security Group"
+  description = "Security group of website monitoring server"
   vpc_id = var.vpc-id
   ingress {
     from_port = var.ssh-port
@@ -11,6 +13,13 @@ resource "aws_security_group" "website-monitoring-sg" {
     protocol = "tcp"
     cidr_blocks = [ var.my-ip ]
     description = "Inbound rule for SSH connection from my IP Address"
+  }
+  ingress {
+    from_port = var.prometheus-port
+    to_port = var.prometheus-port
+    protocol = "tcp"
+    cidr_blocks = [var.my-ip]
+    description = "Inbound rule to access prometheus from my IP Address"
   }
   egress {
     from_port = 0
