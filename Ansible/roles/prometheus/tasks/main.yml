@@ -108,7 +108,7 @@
 
 #Step 12: Deploy prometheus configuration 
 - name: To deploy prometheus configuration
-  ansible.builtin.copy:
+  ansible.builtin.template:
     src: prometheus-yml.j2
     dest: "{{prometheus_config_file}}"
     owner: "{{prometheus_user}}"
@@ -120,7 +120,7 @@
 
 #Step 13: Prometheus systemd service file
 - name: prometheus service file
-  ansible.builtin.copy:
+  ansible.builtin.template:
     src: prometheus-service.yml.j2
     dest: /etc/systemd/system/prometheus.service
     owner: "{{prometheus_user}}"
