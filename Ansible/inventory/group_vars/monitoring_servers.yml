@@ -18,7 +18,30 @@ monitoring_server_ip: "127.0.0.1"
 
 #Monitoring website list
 website_targets:
-  - https://google.com
+  # Search engines
+  - https://www.google.com
+  - https://www.bing.com
+  - https://duckduckgo.com
+
+  # Social media
+  - https://www.facebook.com
+  - https://www.instagram.com
+  - https://www.linkedin.com
+
+  # Developer platforms
+  - https://github.com
+  - https://stackoverflow.com
+  - https://gitlab.com
+
+  # E-commerce
+  - https://www.amazon.in
+  - https://www.flipkart.com
+
+  # Testing URLs
+  - https://httpstat.us/200
+  - https://httpstat.us/404
+  - https://httpstat.us/500
+  - https://httpstat.us/503
 
 
 #[Note: Monitoring server ip is 127.0.0.1 as promethues, grafana and blackbox are all installed on same server]
