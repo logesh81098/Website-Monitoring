@@ -74,7 +74,7 @@
 #Step 9: Copy prometheus configuration file from Extract folder to configuration folder
 - name: To copy configuration file
   ansible.builtin.copy:
-    src: "{{prometheus_extract_directory}}/{{prometheus_config_file}}"
+    src: "{{prometheus_config_file}}"
     dest: "{{prometheus_configuration_directory}}"
     mode: '0644'
     group: root
@@ -134,7 +134,7 @@
 #Step 14: Validate Prometheus config file
 - name: Validate the config file
   ansible.builtin.command:
-    cmd: "{{prometheus_installation_directory}}/promtool check config /etc/prometheus/{{prometheus_config_file}}"
+    cmd: "{{prometheus_installation_directory}}/promtool check config {{prometheus_config_file}}"
   changed_when: false  
 
 
