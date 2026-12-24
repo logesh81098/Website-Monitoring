@@ -56,7 +56,7 @@
   #Step 7: Enable and start grafana
 - name: Enable and start grafana
   ansible.builtin.systemd_service: 
-    name: grafana
+    name: grafana-server
     state: started
     enabled: true
     daemon_reload: true
