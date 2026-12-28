@@ -30,10 +30,6 @@ scrape_configs:
 
     static_configs:
       - targets:
-          # Search engines
-          - "https://www.google.com"
-          - "https://www.bing.com"
-          - "https://duckduckgo.com"
 
           # Social media
           - "https://www.facebook.com"
@@ -43,7 +39,6 @@ scrape_configs:
           # Developer platforms
           - "https://github.com"
           - "https://stackoverflow.com"
-          - "https://gitlab.com"
 
           # E-commerce
           - "https://www.amazon.in"
@@ -53,7 +48,7 @@ scrape_configs:
           - "https://httpstat.us/200"
           - "https://httpstat.us/404"
           - "https://httpstat.us/500"
-          - "https://httpstat.us/503"
+
 
     relabel_configs:
       - source_labels: [__address__]
