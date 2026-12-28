@@ -33,14 +33,14 @@
     create_home: no
     shell: "/sbin/nologin"
 
-#Step 3: Import grafana gpgkey
+#Step 5: Import grafana gpgkey
 - name: To import grafana gpg key
   ansible.builtin.rpm_key:
     key: "{{grafana_gpg_key}}"
     state: present
 
 
-#Step 4: Add grafana repository
+#Step 6: Add grafana repository
 - name: To add grafana repository
   ansible.builtin.yum_repository: 
     name: grafana
@@ -53,14 +53,33 @@
     enabled: true
 
 
-#Step 5: Install Grafana
+#Step 7: Install Grafana
 - name: To install Grafana
   ansible.builtin.dnf:
     name: grafana
     state: present 
 
+#Step 8: Creating grafana directory 
+- name: To create grafana directory
+  ansible.builtin.file:
+    path: "{{grafana_dashboard_directory}}"
+    state: directory
+    mode: "0755"
+    user: "{{grafana_user}}"
+    group: "{{grafana_group}}"
 
-#Step 6: Configure grafana service
+
+#Step 9: Download grafana dashboard
+- name: To download grafana dashboard
+  ansible.builtin.get_url:
+    src: "https://grafana.com/api/dashboards/{{ grafana_dashboard_id }}/revisions/{{ grafana_dashboard_revision }}/download"
+    dest: "{{grafana_dashboard_directory}}/website-monitoring.json"  
+    mode: '0644'
+    user: "{{grafana_user}}"
+    group: "{{grafana_group}}"
+
+
+#Step 10: Configure grafana service
 - name: To configure grafana
   ansible.builtin.template:
     src: grafana.repo.j2
@@ -71,7 +90,7 @@
   notify: Restart grafana service
 
 
-  #Step 7: Enable and start grafana
+  #Step 11: Enable and start grafana
 - name: Enable and start grafana
   ansible.builtin.systemd_service: 
     name: grafana-server
