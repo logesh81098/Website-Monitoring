@@ -15,6 +15,24 @@
     update_cache: yes
 
 
+#Step 3: Grafana group creation
+- name: To create grafana group
+  ansible.builtin.group:
+    name: "{{grafana_group}}"
+    state: present
+    system: yes
+
+
+#Step 4: Grafana user creation
+- name: To create grafana user
+  ansible.builtin.user:
+    name: "{{grafana_user}}"
+    group: "{{grafana_group}}"
+    state: present 
+    system: yes 
+    create_home: no
+    shell: "/sbin/nologin"
+
 #Step 3: Import grafana gpgkey
 - name: To import grafana gpg key
   ansible.builtin.rpm_key:
