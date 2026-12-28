@@ -12,7 +12,6 @@ rule_files: []
 scrape_configs:
 
   # Prometheus self-monitoring
-
   - job_name: "prometheus"
     static_configs:
       - targets:
@@ -22,9 +21,7 @@ scrape_configs:
 
     scrape_native_histograms: true
 
-
   # Website monitoring through Blackbox Exporter
-
   - job_name: "blackbox"
     metrics_path: /probe
 
@@ -33,12 +30,32 @@ scrape_configs:
 
     static_configs:
       - targets:
-{% for website in website_targets %}
-          - "{{ website }}"
-{% endfor %}
+          # Search engines
+          - "https://www.google.com"
+          - "https://www.bing.com"
+          - "https://duckduckgo.com"
+
+          # Social media
+          - "https://www.facebook.com"
+          - "https://www.instagram.com"
+          - "https://www.linkedin.com"
+
+          # Developer platforms
+          - "https://github.com"
+          - "https://stackoverflow.com"
+          - "https://gitlab.com"
+
+          # E-commerce
+          - "https://www.amazon.in"
+          - "https://www.flipkart.com"
+
+          # Testing URLs
+          - "https://httpstat.us/200"
+          - "https://httpstat.us/404"
+          - "https://httpstat.us/500"
+          - "https://httpstat.us/503"
 
     relabel_configs:
-
       - source_labels: [__address__]
         target_label: __param_target
 

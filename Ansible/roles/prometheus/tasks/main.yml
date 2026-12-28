@@ -74,7 +74,7 @@
 #Step 9: Copy prometheus configuration file from Extract folder to configuration folder
 - name: To copy configuration file
   ansible.builtin.copy:
-    src: "{{prometheus_config_file}}"
+    src: "/tmp/prometheus-{{prometheus_version}}.{{prometheus_architecture}}/{{prometheus_config_file}}"
     dest: "{{prometheus_configuration_directory}}"
     mode: '0644'
     group: root
@@ -110,7 +110,7 @@
 - name: To deploy prometheus configuration
   ansible.builtin.template:
     src: prometheus.yml.j2
-    dest: "{{prometheus_config_file}}"
+    dest: "/etc/prometheus/{{prometheus_config_file}}"
     owner: "{{prometheus_user}}"
     group: "{{prometheus_group}}"
     mode: '0644'
