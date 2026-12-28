@@ -94,6 +94,27 @@
       - "{{grafana_provisioning_directory}}/dashboards"
 
 
+#Step 11: Configure prometheus as datasource
+- name: To configure prometheus as datasource
+  ansible.builtin.template:
+    src: datasource.yml.j2
+    dest: "{{grafana_provisioning_directory}}/datasources/prometheus.yml"
+    owner: root 
+    group: "{{grafana_group}}"
+    mode: '0640'
+  notify: Restart grafana service
+
+#Step 12 Configure grafana dashboard directory
+- name: To configure grafana dashboard
+  ansible.builtin.template:
+    src: dashboard-provider.yml.j2
+    dest: "{{ grafana_provisioning_directory }}/dashboards/website-monitoring.yml"
+    owner: root
+    group: "{{grafana_group}}"  
+    mode: '0640'
+  notify: Restart grafana service
+
+  
 #Step 10: Configure grafana service
 - name: To configure grafana
   ansible.builtin.template:
