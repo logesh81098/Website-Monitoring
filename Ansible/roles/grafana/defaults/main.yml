@@ -6,5 +6,21 @@ grafana_gpg_key: https://rpm.grafana.com/gpg.key
 #Grafana configuration repo
 grafana_configuration_directory: "/etc/yum.repos.d"
 
+
 #Grafana port
 grafana_port: 3000
+
+
+#Grafana Dashboard details:
+grafana_dashboard_id: 14928
+grafana_dashboard_revision: 6
+
+
+#Grafana datasource
+grafana_datasource_name: "prometheus"
+grafana_datasource_url: "http://localhost:9090"
+
+
+#Grafana provisioning directory
+grafana_provisioning_directory: "/etc/grafana/provisioning"
+grafana_dashboard_directory: "/var/lib/grafana/dashboards"
