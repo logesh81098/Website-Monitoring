@@ -90,7 +90,7 @@
 
 #Step 11: Set the datasources
 - name: To set the datasources 
-  ansible.built.set_fact: 
+  ansible.builtin.set_fact: 
     dash: "{{ dashboard_raw.content | b64decode | replace('${DS_PROMETHEUS}', 'prometheus') | from_json }}"
 
 
@@ -123,7 +123,7 @@
         includeAll: true
         multi: true
 
-        
+
 #Step 10: Grafana provisioning directory
 - name: To create grafana provisioning directory
   ansible.builtin.file:
