@@ -106,3 +106,12 @@
   notify: 
     - Restart systemd
     - Restart blackbox exporter service
+
+
+#Step 12 Enable and Restart blackbox exporter
+- name: Enable and start blackbox exporter
+  ansible.builtin.systemd_service:
+    name: blackbox-exporter
+    enabled: true
+    state: started
+    daemon_reload: true   
