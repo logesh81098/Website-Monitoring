@@ -75,12 +75,25 @@
 - name: To download grafana dashboard
   ansible.builtin.get_url:
     url: "https://grafana.com/api/dashboards/{{ grafana_dashboard_id }}/revisions/{{ grafana_dashboard_revision }}/download"
-    dest: "{{grafana_dashboard_directory}}/website-monitoring.json"  
+    dest: /tmp/blackbox-dashboard.json  
     mode: '0644'
     owner: "{{grafana_user}}"
     group: "{{grafana_group}}"
 
 
+#Step 10 Read Grafana dashboard
+- name: To read the grafana dashboard
+  ansible.builtin.slurp:
+    src: /tmp/blackbox-dashboard.json
+  register: dashboard_raw  
+
+
+#Step 11 Set the datasources
+- name: To set the datasources 
+  ansible.built.set_fact: 
+    dash: "{{ dashboard_raw.content | b64decode | replace('${DS_PROMETHEUS}', 'prometheus') | from_json }}"
+
+    
 #Step 10: Grafana provisioning directory
 - name: To create grafana provisioning directory
   ansible.builtin.file:
