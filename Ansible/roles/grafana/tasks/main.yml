@@ -74,7 +74,7 @@
 #Step 9: Download grafana dashboard
 - name: To download grafana dashboard
   ansible.builtin.get_url:
-    src: "https://grafana.com/api/dashboards/{{ grafana_dashboard_id }}/revisions/{{ grafana_dashboard_revision }}/download"
+    url: "https://grafana.com/api/dashboards/{{ grafana_dashboard_id }}/revisions/{{ grafana_dashboard_revision }}/download"
     dest: "{{grafana_dashboard_directory}}/website-monitoring.json"  
     mode: '0644'
     owner: "{{grafana_user}}"
@@ -88,8 +88,8 @@
     state: directory 
     owner: "{{grafana_user}}"
     group: "{{grafana_group}}"
-    mode: "0644"
-    loop: 
+    mode: "0750"
+  loop: 
       - "{{grafana_provisioning_directory}}/datasources"
       - "{{grafana_provisioning_directory}}/dashboards"
 
@@ -113,7 +113,6 @@
     group: "{{grafana_group}}"  
     mode: '0640'
   notify: Restart grafana service
-
   
 #Step 10: Configure grafana service
 - name: To configure grafana
