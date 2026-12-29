@@ -81,19 +81,49 @@
     group: "{{grafana_group}}"
 
 
-#Step 10 Read Grafana dashboard
+#Step 10: Read Grafana dashboard
 - name: To read the grafana dashboard
   ansible.builtin.slurp:
     src: /tmp/blackbox-dashboard.json
   register: dashboard_raw  
 
 
-#Step 11 Set the datasources
+#Step 11: Set the datasources
 - name: To set the datasources 
   ansible.built.set_fact: 
     dash: "{{ dashboard_raw.content | b64decode | replace('${DS_PROMETHEUS}', 'prometheus') | from_json }}"
 
-    
+
+#Step 12: Deploy dashboard with targets and phase variables 
+- name: To add target and phase variable to grafana dashboard
+  ansible.builtin.copy:
+    content: "{{ dash | combine({'templating': {'list': others + mine}}) | to_nice_json }}"
+    dest: "{{ grafana_dashboard_directory }}/website-monitoring.json"
+    owner: "{{ grafana_user }}"
+    group: "{{ grafana_group }}"
+    mode: "0644"
+  notify: Restart grafana service
+  vars:
+    others: "{{ dash.templating.list | rejectattr('name', 'in', ['target', 'phase']) | list }}"
+    ds: { type: prometheus, uid: prometheus }
+    mine:
+      - name: target
+        type: query
+        datasource: "{{ ds }}"
+        query: "label_values(probe_success, target)"
+        refresh: 2
+        includeAll: true
+        multi: true
+      - name: phase
+        label: HTTP phase
+        type: query
+        datasource: "{{ ds }}"
+        query: "label_values(probe_http_duration_seconds, phase)"
+        refresh: 2
+        includeAll: true
+        multi: true
+
+        
 #Step 10: Grafana provisioning directory
 - name: To create grafana provisioning directory
   ansible.builtin.file:
