@@ -1,0 +1,82 @@
+#Step 1: Debug to task to confirm the hostname, Group name 
+- name: To debug the hostname, group name 
+  ansible.builtin.debug:
+    msg: 
+      - "host: {{ inventory_hostname }}"
+      - "groups: {{ group_names }}"
+      - "defined: {{ common_packages is defined }}"
+
+
+#Step 2: Installing common packages
+- name: To install common packages
+  ansible.builtin.dnf:
+    name: "{{common_packages}}"
+    state: present 
+    update_cache: yes
+
+
+#Step 3: Create Alermanager group
+- name: To create alertmanager group
+  ansible.builtin.group:
+    name: "{{alertmanager_group}}"
+    system: yes
+    state: present
+
+
+#Step 4: Create Alertmanager user
+- name: To create alertmanager user
+  ansible.builtin.user:
+    name: "{{alertmanager_user}}"
+    group: "{{alertmanager_group}}"
+    state: present 
+    system: yes
+    shell: "/sbin/nologin"
+    create_home: no
+
+
+#Step 5: Download alertmanaget software packages 
+- name: To download the alertmanager software package
+  ansible.builtin.get_url:
+    src: "{{alertmanager_download_url}}"
+    dest: "{{alertmanager_package}}"
+    state: present
+
+
+#Step 6: Extract the alertmanager software package
+- name: To extract the package
+  ansible.builtin.unarchive:
+    src: "{{alertmanager_package}}"
+    dest: /tmp
+    remote_src: yes
+    creates: "{{alertmanager_extract_directory}}/alertmanager"
+
+
+#Step 7: Create Alertmanager configuration directory
+- name: To create configuration directory
+  ansible.builtin.file:
+    path: "{{alertmanager_configuration_directory}}"
+    state: directory
+    mode: '0755'
+    owner: "{{alertmanager_user}}"
+    group: "{{alertmanager_group}}"
+
+
+#Step 8: Create Alertmanager data directory
+- name: To create data directory
+  ansible.builtin.file:
+    path: "{{alertmanager_data_directory}}"
+    state: directory
+    mode: '0755'
+    owner: "{{alertmanager_user}}"
+    group: "{{alertmanager_group}}"
+
+
+#Step9: Copy configuration file from archive folder to configuration directory
+- name: Copy configuration file
+  ansible.builtin.copy:
+    src: "{{alertmanager_extract_directory}}/{{alertmanager_configuration_file}}"
+    dest: "{{alertmanager_configuration_directory}}"
+    mode: "0755"
+    owner: root 
+    group: root
+    remote_src: yes
