@@ -37,7 +37,7 @@
 #Step 5: Download alertmanaget software packages 
 - name: To download the alertmanager software package
   ansible.builtin.get_url:
-    src: "{{alertmanager_download_url}}"
+    url: "{{alertmanager_download_url}}"
     dest: "{{alertmanager_package}}"
     state: present
 
@@ -91,7 +91,7 @@
     owner: root 
     group: root 
     remote_src: yes
-  notify: alertmanager_configuration_file
+  notify: Restart alertmanager service
 
 
 #Step 11: Install amtool
