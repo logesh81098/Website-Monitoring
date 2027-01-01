@@ -145,3 +145,24 @@
     enabled: yes
     state: started
     daemon_reload: yes   
+
+
+#Step 16: Create Prometheus Rules directory
+- name: To create prometheus rules directory
+  ansible.builtin.file:
+    path: "{{prometheus_configuration_directory}}/rules"
+    state: directory
+    mode: '0755'
+    owner: "{{prometheus_user}}"
+    group: "{{prometheus_group}}"
+
+
+#Step 17: Copy rules files 
+- name: To copy the rules file
+  ansible.builtin.copy:
+    src: website-alerts.yml.j2
+    dest: "{{prometheus_configuration_directory}}/rules"
+    mode: '0755'
+    owner: "{{prometheus_user}}"
+    group: "{{prometheus_group}}"
+    remote_src: yes

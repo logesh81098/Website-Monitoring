@@ -1,0 +1,21 @@
+groups:
+  - name: website-monitoring
+    rules:
+
+      - alert: WebsiteDown
+        expr: probe_success == 0
+        for: 1m
+        labels:
+          severity: critical
+        annotations:
+          summary: "Website is DOWN"
+          description: "{{ $labels.instance }} is not responding."
+
+      - alert: WebsiteSlowResponse
+        expr: probe_duration_seconds > 5
+        for: 2m
+        labels:
+          severity: warning
+        annotations:
+          summary: "Website response is slow"
+          description: "{{ $labels.instance }} response time is above 5 seconds."
