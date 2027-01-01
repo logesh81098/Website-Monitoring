@@ -38,6 +38,13 @@ resource "aws_security_group" "website-monitoring-sg" {
     description = "Inbound rule to access grafana from my IP address"
   }
 
+  ingress {
+    from_port = var.alertmanager-port
+    to_port = var.alertmanager-port
+    protocol = "tcp"
+    cidr_blocks = [var.my-ip]
+    description = "Inbound rule to access alertmanaget from my IP address"
+  }
   egress {
     from_port = 0
     to_port = 0

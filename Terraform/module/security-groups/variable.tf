@@ -21,3 +21,7 @@ variable "blackbox-exporter-port" {
 variable "grafana-port" {
   default = "3000"
 }
+
+variable "alertmanager-port" {
+  default = "9093"
+}
