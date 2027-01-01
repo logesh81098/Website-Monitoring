@@ -7,3 +7,4 @@
     - prometheus
     - blackbox_exporter
     - grafana
+    - alertmanager 
