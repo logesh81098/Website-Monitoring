@@ -9,7 +9,7 @@ groups:
           severity: critical
         annotations:
           summary: "Website is DOWN"
-          description: "{{ $labels.instance }} is not responding."
+          description: "{% raw %}{{ $labels.instance }}{% endraw %} is not responding."
 
       - alert: WebsiteSlowResponse
         expr: probe_duration_seconds > 5
@@ -18,4 +18,4 @@ groups:
           severity: warning
         annotations:
           summary: "Website response is slow"
-          description: "{{ $labels.instance }} response time is above 5 seconds."
+          description: "{% raw %}{{ $labels.instance }}{% endraw %} response time is above 5 seconds."

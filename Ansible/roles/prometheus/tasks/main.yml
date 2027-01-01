@@ -159,13 +159,12 @@
 
 #Step 17: Copy rules files 
 - name: To copy the rules file
-  ansible.builtin.copy:
+  ansible.builtin.template:
     src: website-alerts.yml.j2
-    dest: "{{prometheus_configuration_directory}}/rules"
+    dest: "{{prometheus_configuration_directory}}/rules/website-alerts.yml"
     mode: '0755'
     owner: "{{prometheus_user}}"
-    group: "{{prometheus_group}}"
-    remote_src: yes
+  notify: Restart prometheus service    
 
 
 #Step 18: Validate Prometheus config file
@@ -173,5 +172,5 @@
   ansible.builtin.command:
     cmd: "{{prometheus_installation_directory}}/promtool check config /etc/prometheus/{{prometheus_config_file}}"
   changed_when: false      
-  notify: Restart prometheus service
+
   
