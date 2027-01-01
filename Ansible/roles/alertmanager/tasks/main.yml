@@ -104,4 +104,46 @@
     group: root 
     remote_src: yes
   notify: Restart alertmanager service
-    
+
+
+#Step 12: Deploy alertmanager configuration file
+- name: To deploy alertmanager configuration file 
+  ansible.builtin.template: 
+    src: alertmanager.yml.j2
+    dest: "{{alertmanager_configuration_directory}}/{{alertmanager_configuration_file}}"
+    mode: '0755'
+    owner: "{{alertmanager_user}}"
+    group: "{{alertmanager_group}}"
+    remote_src: yes
+    validate: "{{alertmanager_installation_directory}}/amtool check-config {{alertmanager_configuration_directory}}/{{alertmanager_configuration_file}}"
+  notify: Restart alertmanager service
+
+
+#Step 13: Deploy alertmanager service 
+- name: To deploy alertmanager service
+  ansible.builtin.template: 
+    src: alertmanager-service.yml.j2
+    dest: "/etc/systemd/system/alertmanager.service"
+    mode: '0755'
+    owner: "{{alertmanager_user}}"
+    group: "{{alertmanager_group}}"
+    remote_src: yes
+  notify: 
+    - Restart alertmanager service
+    - Restart Systemd service
+
+
+#Step 14: Validate the configuration file
+- name: To validate the configuration file 
+  ansible.builtin.command: 
+    cmd: "{{alertmanager_installation_directory}}/amtool check-config {{alertmanager_configuration_directory}}/{{alertmanager_configuration_file}}"
+  changed_when: false
+
+
+#Step 15: Enable and Start Alertmanager 
+- name: To enable and start alertmanager service
+  ansible.builtin.systemd_service:
+    name: alertmanager
+    enabled: yes
+    daemon_reload: yes
+    state: started 
