@@ -80,3 +80,28 @@
     owner: root 
     group: root
     remote_src: yes
+
+
+#Step 10: Install alertmanager
+- name: To install alertmanager
+  ansible.builtin.copy: 
+    src: "{{alertmanager_extract_directory}}/alertmanager"
+    dest: "{{alertmanager_installation_directory}}"
+    mode: '0755'
+    owner: root 
+    group: root 
+    remote_src: yes
+  notify: alertmanager_configuration_file
+
+
+#Step 11: Install amtool
+- name: To install amtool
+  ansible.builtin.copy:
+    src: "{{alertmanager_extract_directory}}/amtool"
+    dest: "{{alertmanager_installation_directory}}"
+    mode: '0755'
+    owner: root 
+    group: root 
+    remote_src: yes
+  notify: Restart alertmanager service
+    
