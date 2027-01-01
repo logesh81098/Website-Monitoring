@@ -166,3 +166,12 @@
     owner: "{{prometheus_user}}"
     group: "{{prometheus_group}}"
     remote_src: yes
+
+
+#Step 18: Validate Prometheus config file
+- name: Validate the config file
+  ansible.builtin.command:
+    cmd: "{{prometheus_installation_directory}}/promtool check config /etc/prometheus/{{prometheus_config_file}}"
+  changed_when: false      
+  notify: Restart prometheus service
+  
