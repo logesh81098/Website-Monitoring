@@ -193,6 +193,24 @@ After successful deployment:
 - Visualize website monitoring metrics using Grafana.
 - Receive notifications through Microsoft Teams or Slack when alert conditions are triggered.
 
+## 📊 Project Output
+
+### 🔍 Prometheus Monitoring Results
+
+![alt text](image-2.png)
+
+### 📈 Website Availability Metrics
+
+![alt text](image-1.png)
+
+### 🖥️ Grafana Dashboard Output
+
+![alt text](image-3.png)
+
+### 🚨 Alertmanager Output
+
+![alt text](image-4.png)
+
 ## 🎯 Project Goals
 
 Through this project, I aim to demonstrate practical knowledge of:
