@@ -1,0 +1,20 @@
+[Unit]
+Description=Alertmanager Monitoring Service
+Wants=network-online.target
+After=network-online.target
+
+[Service]
+User=alertmanager
+Group=alertmanager
+Type=simple
+
+ExecStart={{alertmanager_installation_directory}}/alertmanager \
+    --config.file={{alertmanager_configuration_directory}}/alertmanager.yml \
+    --storage.path={{alertmanager_data_directory}} \
+    --web.listen-address=0.0.0.0:9093
+
+Restart=on-failure
+RestartSec=5
+
+[Install]
+WantedBy=multi-user.target
