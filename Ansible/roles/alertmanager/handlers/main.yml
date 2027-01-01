@@ -1,0 +1,11 @@
+#Restart Systemd service
+- name: Restart Systemd service
+  ansible.builtin.systemd_service:
+    daemon_reload: yes
+
+
+#Restart Alertmanager Service
+- name: Restart alertmanager service
+  ansible.builtin.systemd_service:
+    name: alertmanager
+    state: restarted
