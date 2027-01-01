@@ -39,7 +39,7 @@
   ansible.builtin.get_url:
     url: "{{alertmanager_download_url}}"
     dest: "{{alertmanager_package}}"
-    state: present
+    mode: '0644'
 
 
 #Step 6: Extract the alertmanager software package
@@ -114,8 +114,7 @@
     mode: '0755'
     owner: "{{alertmanager_user}}"
     group: "{{alertmanager_group}}"
-    remote_src: yes
-    validate: "{{alertmanager_installation_directory}}/amtool check-config {{alertmanager_configuration_directory}}/{{alertmanager_configuration_file}}"
+    validate: "{{alertmanager_installation_directory}}/amtool check-config %s"
   notify: Restart alertmanager service
 
 
@@ -127,7 +126,6 @@
     mode: '0755'
     owner: "{{alertmanager_user}}"
     group: "{{alertmanager_group}}"
-    remote_src: yes
   notify: 
     - Restart alertmanager service
     - Restart Systemd service

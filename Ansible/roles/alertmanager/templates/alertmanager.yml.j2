@@ -21,10 +21,10 @@ receivers:
       - to: 'logesh81098@gmail.com'
         send_resolved: true
         headers:
-          Subject: '[Website Monitoring] {{ .Status | toUpper }} - {{ .CommonLabels.alertname }}'
+          Subject: '[Website Monitoring] {% raw %}{{ .Status | toUpper }} - {{ .CommonLabels.alertname }}{% endraw %}'
         html: |
           <h2>Website Monitoring Alert</h2>
-          <p><b>Status:</b> {{ .Status }}</p>
-          <p><b>Alert:</b> {{ .CommonLabels.alertname }}</p>
-          <p><b>Severity:</b> {{ .CommonLabels.severity }}</p>
-          <p><b>Description:</b> {{ .CommonAnnotations.description }}</p>
+          <p><b>Status:</b> {% raw %}{{ .Status }}{% endraw %}</p>
+          <p><b>Alert:</b> {% raw %}{{ .CommonLabels.alertname }}{% endraw %}</p>
+          <p><b>Severity:</b> {% raw %}{{ .CommonLabels.severity }}{% endraw %}</p>
+          <p><b>Description:</b> {% raw %}{{ .CommonAnnotations.description }}{% endraw %}</p>
