@@ -10,7 +10,7 @@ The main objective of this project is to monitor website availability and status
 
 ## 🏗️ Project Architecture
 
-![alt text](<Website Monitoring Architecture Infographic-1.png>)
+![alt text](<Gmail-Integrated Website Monitoring Architecture.png>)
 
 # 📃Project Workflow:
 
@@ -163,13 +163,13 @@ ansible monitoring_servers -m ping
 Validate the playbook:
 
 ```bash
-ansible-playbook playbooks/monitoring.yml --syntax-check
+ansible-playbook playbooks/monitoring_servers.yml --syntax-check
 ```
 
 Execute the playbook:
 
 ```bash
-ansible-playbook playbooks/monitoring.yml
+ansible-playbook playbooks/monitoring_servers.yml
 ```
 
 Ansible will automate the installation and configuration of the monitoring components.
