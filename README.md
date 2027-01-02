@@ -10,7 +10,7 @@ The main objective of this project is to monitor website availability and status
 
 ## 🏗️ Project Architecture
 
-![alt text](<Website Monitoring Architecture Infographic-2.png>)
+![alt text](<Website Monitoring Architecture Infographic-1.png>)
 
 # 📃Project Workflow:
 
@@ -209,7 +209,7 @@ After successful deployment:
 
 ### 🚨 Alertmanager Output
 
-![alt text](image-4.png)
+![alt text](image-5.png)
 
 ## 🎯 Project Goals
 
